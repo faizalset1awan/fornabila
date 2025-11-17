@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ❤️</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #1a1a1a, #2d0a17, #000000);
+            background-size: 300% 300%;
+            animation: bgMove 12s ease infinite;
+            color: white;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        @keyframes bgMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .title {
+            font-size: 40px;
+            margin-top: 120px;
+            animation: fadeIn 2s ease forwards;
+        }
+
+        .subtitle {
+            font-size: 20px;
+            margin-top: -10px;
+            opacity: 0;
+            animation: fadeIn 2.5s ease forwards;
+        }
+
+        .btn {
+            margin-top: 30px;
+            padding: 12px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            background: #ff4f79;
+            color: white;
+            box-shadow: 0 0 15px rgba(255, 99, 132, 0.5);
+            transition: 0.3s;
+            opacity: 0;
+            animation: fadeIn 3s ease forwards;
+        }
+
+        .btn:hover {
+            transform: scale(1.07);
+            background: #ff2a5c;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #surprise {
+            display: none;
+            margin-top: 70px;
+        }
+
+        #surprise img {
+            width: 330px;
+            border-radius: 20px;
+            box-shadow: 0 0 25px rgba(255, 120, 150, 0.6);
+            animation: photoPop 1s ease forwards;
+        }
+
+        @keyframes photoPop {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .love-text {
+            margin-top: 25px;
+            font-size: 22px;
+            opacity: 0;
+            animation: fadeIn 2s ease forwards 0.8s;
+        }
+
+        .heart {
+            position: fixed;
+            bottom: -10px;
+            color: rgba(255, 180, 200, 0.8);
+            font-size: 15px;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-800px) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- AUDIO (otomatis play setelah tombol ditekan) -->
+    <audio id="bgMusic" src="music.mp3"></audio>
+
+    <h1 class="title">Hai Sayangku Nabila❤️</h1>
+    <p class="subtitle">Aku punya sesuatu yang spesial buat kamu...</p>
+    <button class="btn" onclick="openSurprise()">Buka Kejutan</button>
+
+    <div id="surprise">
+        <img src="foto.JPEG" alt="Foto Kita">
+        <p class="love-text">
+            Terima kasih sudah selalu ada yaaa.  
+            Terimakasih atas semua cinta yang kamu berikan, I Love You ❤️
+        </p>
+    </div>
+
+    <script>
+        function openSurprise() {
+            // Hilangkan tampilan awal
+            document.querySelector(".title").style.display = "none";
+            document.querySelector(".subtitle").style.display = "none";
+            document.querySelector(".btn").style.display = "none";
+
+            // Tampilkan kejutan
+            document.getElementById("surprise").style.display = "block";
+
+            // Putar musik romantis
+            const music = document.getElementById("bgMusic");
+            music.volume = 0.5; // volume setengah agar lembut
+            music.play();
+
+            // Buat love berterbangan
+            for (let i = 0; i < 30; i++) {
+                createHeart();
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+    </script>
+
+</body>
+</html>
